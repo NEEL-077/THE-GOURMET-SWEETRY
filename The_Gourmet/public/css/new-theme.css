@@ -1,0 +1,537 @@
+/* The Gourmet Sweetry - New Color Theme */
+/* Creamy Vanilla, Deep Chocolate, Maraschino Cherry, Rose Gold */
+
+:root {
+    --creamy-vanilla: #F7F1E5;
+    --deep-chocolate: #321414;
+    --maraschino-cherry: #C73F47;
+    --rose-gold: #B76E79;
+    --navbar-bg: #F3EADF;
+    --button-hover: rgba(109, 7, 26, 0.7);
+    --button-hover-solid: #6D071A;
+}
+
+/* Global Overrides */
+body {
+    background-color: var(--creamy-vanilla) !important;
+    color: var(--deep-chocolate) !important;
+}
+
+/* Remove all focus outlines */
+*:focus,
+*:focus-visible,
+*:active,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus,
+a:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Navbar - layout like reference, colors stay from original theme */
+.navbar,
+nav.navbar,
+.navbar-light,
+.navbar.bg-light,
+.navbar.sticky-top {
+    background-color: #F3EADF !important;  /* keep existing color */
+    background: #F3EADF !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+    min-height: 70px !important;
+}
+
+.navbar .container,
+.navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    min-height: 70px;
+}
+
+/* Center brand block (logo + slogan) like reference navbar */
+.navbar-brand.logo-container {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 10 !important;
+    max-width: 300px !important;
+}
+
+.navbar-brand {
+    color: var(--maraschino-cherry) !important;
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+}
+
+.navbar-nav-left {
+    margin-right: auto;
+    padding-right: 140px; /* space before centered logo */
+}
+
+.navbar-nav-right {
+    margin-left: auto;
+    padding-left: 140px; /* space after centered logo */
+}
+
+/* Spacing for right-edge icons (Track, search, login, cart) */
+.navbar-nav-right .nav-item + .nav-item {
+    margin-left: 1.75rem;
+}
+
+.navbar-nav-right .nav-item:last-child {
+    margin-right: 1.5rem; /* keep cart away from browser edge */
+}
+
+.nav-link {
+    color: var(--deep-chocolate) !important;
+    font-size: 0.8rem;
+    padding-inline: 0 !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--maraschino-cherry) !important;
+}
+
+.nav-link::after {
+    background-color: var(--maraschino-cherry) !important;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-brand.logo-container {
+        position: static;
+        transform: none;
+        margin-right: 0.5rem;
+    }
+
+    .navbar-nav {
+        padding-inline: 0;
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+}
+
+/* Brand Logo */
+.brand-name {
+    color: var(--deep-chocolate) !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: var(--deep-chocolate) !important;
+    background-clip: border-box !important;
+    text-shadow: none !important;
+}
+
+.brand-slogan {
+    color: var(--deep-chocolate) !important;
+    text-shadow: none !important;
+}
+
+/* Keep logo block fixed/steady in navbar */
+.logo-icon {
+    animation: none !important;
+    transform: none !important;
+}
+
+/* Buttons */
+.btn-primary,
+button[type="submit"],
+.checkout-button,
+.add-to-cart-btn {
+    background: var(--maraschino-cherry) !important;
+    border-color: var(--maraschino-cherry) !important;
+    color: white !important;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover,
+.checkout-button:hover,
+.add-to-cart-btn:hover {
+    background: var(--button-hover) !important;
+    border-color: var(--button-hover-solid) !important;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: var(--maraschino-cherry) !important;
+    border-color: var(--maraschino-cherry) !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--maraschino-cherry) !important;
+    color: white !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.hero-title,
+.section-title {
+    color: var(--deep-chocolate) !important;
+}
+
+/* Links */
+a {
+    color: var(--maraschino-cherry);
+}
+
+a:hover {
+    color: var(--button-hover-solid);
+}
+
+/* Cards */
+.card,
+.product-card,
+.cart-item,
+.checkout-section {
+    background: white !important;
+    border-color: var(--rose-gold) !important;
+}
+
+.card:hover,
+.product-card:hover {
+    border-color: var(--maraschino-cherry) !important;
+    box-shadow: 0 5px 20px rgba(199, 63, 71, 0.2) !important;
+}
+
+/* Prices */
+.price,
+.product-price,
+.cart-total,
+.order-total {
+    color: var(--maraschino-cherry) !important;
+    font-weight: 700;
+}
+
+/* Icons */
+.bi,
+i[class*="bi-"] {
+    color: var(--rose-gold);
+}
+
+.nav-link i {
+    color: inherit;
+}
+
+/* Badges */
+.badge {
+    background: var(--maraschino-cherry) !important;
+}
+
+.badge-primary {
+    background: var(--maraschino-cherry) !important;
+}
+
+/* Borders and Dividers */
+hr,
+.divider,
+border,
+.border {
+    border-color: var(--rose-gold) !important;
+}
+
+/* Forms */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--maraschino-cherry) !important;
+    box-shadow: 0 0 0 0.25rem rgba(199, 63, 71, 0.25) !important;
+}
+
+/* Dropdown */
+.dropdown-menu {
+    background: var(--navbar-bg) !important;
+}
+
+.dropdown-item:hover {
+    background: var(--maraschino-cherry) !important;
+    color: white !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, rgba(247, 241, 229, 0.9), rgba(243, 234, 223, 0.9));
+}
+
+/* Category Buttons */
+.category-btn,
+.filter-btn {
+    background: var(--rose-gold) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.category-btn:hover,
+.filter-btn:hover,
+.category-btn.active,
+.filter-btn.active {
+    background: var(--maraschino-cherry) !important;
+}
+
+/* Cart Icon Badge */
+.cart-count,
+.favorites-count {
+    background: var(--maraschino-cherry) !important;
+}
+
+/* Newsletter */
+.newsletter-popup {
+    background: transparent !important;
+    overflow: visible !important;
+    border-radius: 26px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.newsletter-content {
+    background: var(--creamy-vanilla) !important;
+    overflow: hidden !important;
+    border: none !important;
+    border-radius: 26px !important;
+    box-shadow: 0 10px 40px rgba(199, 63, 71, 0.3), inset 0 0 0 3px var(--rose-gold) !important;
+    outline: none !important;
+    position: relative;
+}
+
+.newsletter-content:focus,
+.newsletter-content:focus-visible,
+.newsletter-popup:focus,
+.newsletter-popup:focus-visible {
+    outline: none !important;
+    box-shadow: 0 10px 40px rgba(199, 63, 71, 0.3) !important;
+}
+
+.newsletter-content::before,
+.newsletter-content::after,
+.newsletter-content *::before,
+.newsletter-content *::after,
+.newsletter-popup::before,
+.newsletter-popup::after,
+.newsletter-popup *::before,
+.newsletter-popup *::after {
+    display: none !important;
+    content: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Force remove any corner decorations */
+.newsletter-content > *:not(.newsletter-close):not(.newsletter-title):not(.newsletter-form) {
+    display: none !important;
+}
+
+.newsletter-title {
+    color: var(--deep-chocolate) !important;
+}
+
+.newsletter-submit {
+    background: linear-gradient(135deg, var(--maraschino-cherry) 0%, var(--button-hover-solid) 100%) !important;
+}
+
+.newsletter-submit:hover {
+    background: var(--button-hover) !important;
+}
+
+.newsletter-close {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 3px solid var(--deep-chocolate) !important;
+    background: var(--deep-chocolate) !important;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 25px rgba(50, 20, 20, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0;
+}
+
+.newsletter-close:hover {
+    background: #ffffff !important;
+    color: var(--deep-chocolate) !important;
+    transform: translate(-1px, -1px);
+    box-shadow: 0 14px 30px rgba(50, 20, 20, 0.25);
+}
+
+.newsletter-close i {
+    color: inherit !important;
+    font-size: 1.4rem;
+}
+
+/* Search */
+.search-overlay {
+    background: rgba(50, 20, 20, 0.95) !important;
+}
+
+.search-input:focus {
+    box-shadow: 0 10px 40px rgba(199, 63, 71, 0.5) !important;
+}
+
+.search-result-price {
+    color: var(--maraschino-cherry) !important;
+}
+
+/* Stepper (Cart) */
+.stepper-item.active .stepper-circle {
+    background: var(--maraschino-cherry) !important;
+    border-color: var(--maraschino-cherry) !important;
+}
+
+.stepper-item.completed .stepper-circle {
+    background: var(--rose-gold) !important;
+    border-color: var(--rose-gold) !important;
+}
+
+.stepper-item.active .stepper-label {
+    color: var(--maraschino-cherry) !important;
+}
+
+.stepper-item.completed .stepper-label {
+    color: var(--rose-gold) !important;
+}
+
+/* Payment Method */
+.payment-method-select:hover,
+.payment-method-select.selected {
+    border-color: var(--maraschino-cherry) !important;
+    background: rgba(199, 63, 71, 0.05) !important;
+}
+
+/* Success States */
+.text-success,
+.badge-success {
+    color: var(--rose-gold) !important;
+    background: var(--rose-gold) !important;
+}
+
+/* Preloader */
+.preloader {
+    background: var(--creamy-vanilla) !important;
+}
+
+.preloader-text {
+    color: var(--maraschino-cherry) !important;
+}
+
+/* Gradients - Replace all gold gradients */
+[style*="linear-gradient"][style*="#DAA520"],
+[style*="linear-gradient"][style*="#B8860B"] {
+    background: linear-gradient(135deg, var(--rose-gold) 0%, var(--maraschino-cherry) 50%, var(--button-hover-solid) 100%) !important;
+}
+
+/* Text Colors */
+.text-primary {
+    color: var(--maraschino-cherry) !important;
+}
+
+.text-muted {
+    color: rgba(50, 20, 20, 0.6) !important;
+}
+
+/* Shadows */
+.shadow,
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(50, 20, 20, 0.075) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(50, 20, 20, 0.175) !important;
+}
+
+/* Hover Effects */
+*:hover {
+    transition: all 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-thumb {
+    background: var(--rose-gold);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--maraschino-cherry);
+}
+
+/* Selection */
+::selection {
+    background: var(--maraschino-cherry);
+    color: white;
+}
+
+::-moz-selection {
+    background: var(--maraschino-cherry);
+    color: white;
+}
+
+/* Remove focus outlines from all modals and popups */
+.modal-content:focus,
+.promo-content:focus,
+.search-results:focus,
+.dropdown-menu:focus,
+.card:focus,
+.product-card:focus,
+div:focus,
+section:focus {
+    outline: none !important;
+}
+
+/* Modal and Popup Consistency */
+.modal-content,
+.promo-content,
+.search-results,
+.dropdown-menu,
+.card,
+.product-card {
+    border-radius: 20px !important;
+    outline: none !important;
+}
+
+.modal-dialog {
+    border-radius: 20px !important;
+}
+
+/* Buttons and Inputs */
+.btn,
+button,
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+textarea {
+    border-radius: 10px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        background-color: var(--navbar-bg) !important;
+    }
+}

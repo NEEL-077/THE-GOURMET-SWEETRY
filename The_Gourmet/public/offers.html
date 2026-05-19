@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offers - The Gourmet Sweetry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- New Color Theme -->
+    <link rel="stylesheet" href="/css/new-theme.css">
+    <!-- Navbar Fix -->
+    <link rel="stylesheet" href="/css/navbar-fix.css">
+    <!-- Footer -->
+    <link rel="stylesheet" href="/css/footer.css">
+    <style>
+        /* Logo Styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 55px !important;
+            height: 55px !important;
+            transform-style: preserve-3d;
+            animation: float 3s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .brand-name {
+            font-size: 28px !important;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            color: #B8860B;
+            background: linear-gradient(135deg, #DAA520 0%, #B8860B 50%, #8B6914 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(184, 134, 11, 0.3);
+        }
+
+        .brand-slogan {
+            font-size: 14px !important;
+            color: #8B6914;
+            font-family: 'Cinzel', serif;
+            margin-top: -3px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* Enhanced Navbar Styles */
+        .navbar {
+            padding: 18px 0;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+            min-height: 80px;
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff4757 !important;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 10px 18px !important;
+            margin: 0 8px;
+            color: #2f3542 !important;
+            position: relative;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #ff4757;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ff4757 !important;
+        }
+
+        .nav-link i {
+            font-size: 1.3rem;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .navbar-nav .nav-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 5px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotateY(0);
+            }
+            50% {
+                transform: translateY(-5px) rotateY(180deg);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(255, 71, 87, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+                transform: scale(1.05);
+            }
+        }
+
+        .offers-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa502 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .offers-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/img/pattern.png');
+            opacity: 0.1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .header-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .header-content p {
+            animation: fadeInUp 1s ease-out 0.3s;
+            animation-fill-mode: both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .offer-card {
+            background: white;
+            border: 2px solid black !important;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            height: 100%;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .offer-image-container {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .offer-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .offer-card:hover .offer-image {
+            transform: scale(1.1);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #FF416C;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,65,108,0.3);
+            z-index: 1;
+        }
+
+        .offer-content {
+            padding: 25px;
+            background: white;
+            position: relative;
+        }
+
+        .price-section {
+            margin-bottom: 20px;  /* Add more space below prices */
+            padding: 10px 0;      /* Add vertical padding */
+            border-bottom: 1px solid #eee;  /* Add separator line */
+        }
+
+        .original-price {
+            font-size: 1.1rem;
+            color: #999;
+        }
+
+        .offer-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+
+        .offer-cta {
+            margin-top: 15px;    /* Add space above button */
+            width: 100%;         /* Make button full width */
+            padding: 12px 20px;  /* Make button taller */
+        }
+
+        .validity {
+            font-size: 0.9rem;
+            color: #636e72;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #FF416C;
+            margin-bottom: 20px;
+        }
+
+        .nav-link {
+            color: #2d3436;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #FF416C;
+        }
+
+        @media (max-width: 768px) {
+            .offers-header {
+                padding: 80px 0;
+            }
+
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .offer-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand logo-container" href="/">
+                <div class="logo-icon">
+                    <img src="/img/TGS_T_500_500.png" alt="Gourmet Logo">
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">The Gourmet</span>
+                    <span class="brand-slogan">Sweetry</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about.html">About</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" role="button">
+                            Products <i class="bi bi-chevron-down ms-1 small"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#products" data-category="all">
+                                <i class="bi bi-circle-fill me-2 small"></i>All Products</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="Indian Authentic Sweet">
+                                <i class="bi bi-circle-fill me-2 small"></i>Indian Authentic Sweet</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="Middle Eastern Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>Middle Eastern Sweets</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="European Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>European Sweets</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="American Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>American Sweets</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="Australian / Oceania Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>Australian / Oceania Sweets</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#trackOrderModal">
+                            <i class="bi bi-geo-alt me-1"></i>Track Order
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown" id="accountSection">
+                        <a class="nav-link" href="/auth.html" id="loginButton">
+                            <i class="bi bi-person-circle"></i>
+                            <span>Login</span>
+                        </a>
+                        <a class="nav-link dropdown-toggle d-none" href="#" id="userDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i>
+                            <span id="userDisplayName"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="/favorites.html">
+                                    <i class="bi bi-heart me-2"></i>
+                                    My Favorites
+                                    <span class="badge bg-danger ms-2" id="favoritesCountDropdown">0</span>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item login-another" href="#" onclick="handleSignOut(event)">
+                                    <i class="bi bi-person-plus me-2"></i>
+                                    Login with Another Account
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="#" onclick="handleSignOut(event)">
+                                    <i class="bi bi-box-arrow-right me-2"></i>
+                                    Sign Out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cart-icon" href="/cart.html">
+                            <i class="bi bi-cart3"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="offers-header">
+        <div class="header-content">
+            <h1>Special Offers</h1>
+            <p class="lead">Discover amazing deals on your favorite sweets</p>
+        </div>
+    </header>
+
+    <!-- Offers Section -->
+    <section class="container py-5">
+        <div id="offersList" class="row">
+            <!-- Offers will be loaded here -->
+            <div class="text-center w-100">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        async function loadOffers() {
+            try {
+                const response = await fetch('/api/advertisements');
+                const data = await response.json();
+                
+                const offersList = document.getElementById('offersList');
+                if (!offersList) return;
+
+                if (data.success && Array.isArray(data.data)) {
+                    if (data.data.length === 0) {
+                        offersList.innerHTML = `
+                            <div class="col-12">
+                                <div class="empty-state">
+                                    <i class="bi bi-tag"></i>
+                                    <h3>No Offers Available</h3>
+                                    <p>Check back later for exciting deals!</p>
+                                    <a href="/" class="btn offer-cta mt-3">Browse Products</a>
+                                </div>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    offersList.innerHTML = data.data.map(offer => `
+                        <div class="col-lg-4 col-md-6">
+                            <div class="offer-card">
+                                <div class="offer-image-container">
+                                    <img src="${offer.image}" class="offer-image" alt="${offer.title}">
+                                    <div class="offer-badge">
+                                        ${Math.round(((offer.originalPrice - offer.offerPrice) / offer.originalPrice) * 100)}% OFF
+                                    </div>
+                                </div>
+                                <div class="offer-content">
+                                    <h3 class="offer-title">${offer.title}</h3>
+                                    <p class="offer-description">${offer.description}</p>
+                                    <div class="price-section d-flex align-items-center justify-content-center">
+                                        <span class="original-price">₹${offer.originalPrice}</span>
+                                        <span class="offer-price">₹${offer.offerPrice}</span>
+                                    </div>
+                                    <button class="btn offer-cta" 
+                                            onclick="addToCartOffer('${offer._id}', '${offer.title}', ${offer.offerPrice}, '${offer.image}')">
+                                        <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                    <p class="validity">
+                                        <i class="bi bi-clock"></i>
+                                        Valid until: ${new Date(offer.validUntil).toLocaleDateString()}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading offers:', error);
+                document.getElementById('offersList').innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-danger text-center">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Failed to load offers. Please try again later.
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function addToCartOffer(id, name, price, image) {
+            try {
+                let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                
+                const existingItem = cart.find(item => item._id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity = (existingItem.quantity || 1) + 1;
+                } else {
+                    cart.push({
+                        _id: id,
+                        name: name,
+                        price: price,
+                        image: image,
+                        quantity: 1
+                    });
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                alert('Item added to cart successfully!');
+                
+                if (typeof updateCartCount === 'function') {
+                    updateCartCount();
+                }
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                alert('Failed to add item to cart. Please try again.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadOffers);
+    </script>
+    <!-- Shared Footer -->
+    <script src="/js/footer.js"></script>
+</body>
+</html>
+

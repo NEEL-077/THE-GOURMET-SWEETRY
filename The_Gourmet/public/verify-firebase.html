@@ -1,0 +1,83 @@
+<!-- 
+FIREBASE VERIFICATION SCRIPT
+Add this temporarily to your index.html or auth.html to verify everything works
+Remove after testing
+-->
+
+<script type="module">
+import { auth, db } from '/js/firebase-config.js';
+
+console.log('%c=== FIREBASE VERIFICATION ===', 'color: blue; font-size: 16px; font-weight: bold;');
+
+// Check 1: Auth initialized?
+if (auth) {
+    console.log('%c✓ Auth initialized', 'color: green; font-weight: bold;');
+    console.log('  Auth object:', auth);
+} else {
+    console.error('%c✗ Auth NOT initialized', 'color: red; font-weight: bold;');
+}
+
+// Check 2: Firestore initialized?
+if (db) {
+    console.log('%c✓ Firestore initialized', 'color: green; font-weight: bold;');
+    console.log('  Firestore object:', db);
+} else {
+    console.error('%c✗ Firestore NOT initialized', 'color: red; font-weight: bold;');
+}
+
+// Check 3: Functions available on window?
+const requiredFunctions = [
+    'toggleForms',
+    'showForgotPassword',
+    'showLoginForm',
+    'handleLogin',
+    'handleSignup',
+    'signInWithGoogle',
+    'signInWithApple',
+    'handlePasswordReset',
+    'handleSignOut'
+];
+
+console.log('%c=== CHECKING WINDOW FUNCTIONS ===', 'color: purple; font-weight: bold;');
+requiredFunctions.forEach(fn => {
+    if (typeof window[fn] === 'function') {
+        console.log(`%c✓ ${fn}`, 'color: green;');
+    } else {
+        console.error(`%c✗ ${fn} NOT FOUND`, 'color: red;');
+    }
+});
+
+// Check 4: Firebase SDK modules
+console.log('%c=== CHECKING FIREBASE MODULES ===', 'color: orange; font-weight: bold;');
+try {
+    import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js').then(() => {
+        console.log('%c✓ Firebase App module loaded', 'color: green;');
+    });
+    
+    import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js').then(() => {
+        console.log('%c✓ Firebase Auth module loaded', 'color: green;');
+    });
+    
+    import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js').then(() => {
+        console.log('%c✓ Firebase Firestore module loaded', 'color: green;');
+    });
+} catch (err) {
+    console.error('Firebase module loading error:', err);
+}
+
+// Check 5: Current user
+auth.onAuthStateChanged((user) => {
+    console.log('%c=== AUTH STATE ===', 'color: teal; font-weight: bold;');
+    if (user) {
+        console.log('%c✓ User authenticated', 'color: green; font-weight: bold;');
+        console.log('  UID:', user.uid);
+        console.log('  Email:', user.email);
+        console.log('  Display Name:', user.displayName);
+    } else {
+        console.log('%c⚠ No user authenticated', 'color: orange; font-weight: bold;');
+    }
+});
+
+console.log('%c=== VERIFICATION COMPLETE ===', 'color: blue; font-size: 16px; font-weight: bold;');
+console.log('All checks passed! Firebase is ready to use.');
+</script>

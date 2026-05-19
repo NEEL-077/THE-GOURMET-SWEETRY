@@ -1,0 +1,186 @@
+/* ============================================
+   THE GOURMET SWEETRY — Minimal Footer Styles
+   Colors: Creamy Vanilla, Deep Chocolate,
+           Maraschino Cherry, Rose Gold
+   ============================================ */
+
+.tgs-footer {
+    position: relative;
+    background: var(--deep-chocolate);
+    color: var(--creamy-vanilla);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Top border line */
+.tgs-footer::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--maraschino-cherry), var(--rose-gold), var(--maraschino-cherry));
+}
+
+/* Radial glow accent */
+.tgs-footer-inner {
+    background: radial-gradient(ellipse 60% 80% at 25% 0%, rgba(199, 63, 71, 0.12), transparent);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 0;
+}
+
+/* Grid layout */
+.tgs-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .tgs-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .tgs-footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .tgs-footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Brand column */
+.tgs-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tgs-footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0.85;
+    text-decoration: none;
+    width: max-content;
+    transition: opacity 0.2s;
+}
+
+.tgs-footer-logo:hover {
+    opacity: 1;
+}
+
+.tgs-footer-logo img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.tgs-footer-logo span {
+    font-size: 0.85rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--creamy-vanilla);
+}
+
+.tgs-footer-tagline {
+    font-size: 0.82rem;
+    color: rgba(247, 241, 229, 0.55);
+    font-family: monospace;
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+/* Social icons */
+.tgs-footer-socials {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tgs-footer-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(183, 110, 121, 0.35);
+    border-radius: 8px;
+    color: rgba(247, 241, 229, 0.7);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+    font-size: 0.9rem;
+}
+
+.tgs-footer-socials a:hover {
+    background: rgba(199, 63, 71, 0.2);
+    border-color: var(--maraschino-cherry);
+    color: var(--creamy-vanilla);
+    transform: translateY(-2px);
+}
+
+/* Link columns */
+.tgs-footer-col-title {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(183, 110, 121, 0.8);
+    margin-bottom: 0.75rem;
+}
+
+.tgs-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tgs-footer-links li a {
+    font-size: 0.85rem;
+    color: rgba(247, 241, 229, 0.75);
+    text-decoration: none;
+    padding: 0.3rem 0;
+    display: inline-block;
+    transition: color 0.2s, text-decoration 0.2s;
+}
+
+.tgs-footer-links li a:hover {
+    color: var(--creamy-vanilla);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Bottom bar */
+.tgs-footer-bottom {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(183, 110, 121, 0.2);
+    margin-top: 2rem;
+}
+
+.tgs-footer-bottom p {
+    font-size: 0.78rem;
+    color: rgba(247, 241, 229, 0.4);
+    margin: 0;
+    font-weight: 300;
+    text-align: center;
+}
+
+.tgs-footer-bottom a {
+    color: rgba(183, 110, 121, 0.8);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.tgs-footer-bottom a:hover {
+    color: var(--maraschino-cherry);
+}

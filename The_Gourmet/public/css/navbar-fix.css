@@ -1,0 +1,475 @@
+/* Perfect Navbar Alignment and Spacing Fix */
+
+/* Navbar Container */
+.navbar {
+    padding: 10px 0 !important;
+    min-height: 70px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+}
+
+/* Logo Container - Perfect Alignment */
+.logo-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 8px 16px !important;
+    margin: 0 !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+.logo-container:hover {
+    transform: translate(-50%, -50%) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Logo Icon - Sharp and Not Stretched */
+.logo-icon {
+    width: 45px !important;
+    height: 45px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    animation: none !important;
+}
+
+.logo-icon img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* Logo Text - Centered and Balanced */
+.logo-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+.brand-name {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 2px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    color: #A85751 !important;
+    background: none !important;
+    -webkit-text-fill-color: #A85751 !important;
+    text-shadow: none !important;
+    text-transform: uppercase !important;
+}
+
+.brand-slogan {
+    font-size: 12px !important;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 1.5px !important;
+    margin-top: 2px !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    color: #8B7355 !important;
+    background: none !important;
+    -webkit-text-fill-color: #8B7355 !important;
+    text-shadow: none !important;
+    text-transform: uppercase !important;
+}
+
+/* Navbar Collapse - Proper Spacing */
+.navbar-collapse {
+    flex-grow: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+/* Navigation Items - Even Spacing */
+.navbar-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.navbar-nav-left {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    padding-right: 200px !important;
+    z-index: 5 !important;
+}
+
+.navbar-nav-right {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    padding-left: 200px !important;
+    z-index: 5 !important;
+    gap: 4px !important;
+}
+
+.nav-item {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+/* Nav Links - Uniform and Clean */
+.nav-link {
+    font-weight: 500 !important;
+    padding: 8px 12px !important;
+    margin: 0 2px !important;
+    font-size: 0.95rem !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
+}
+
+.nav-link:hover {
+    text-decoration: none !important;
+}
+
+.nav-link::after {
+    display: none !important;
+}
+
+.nav-link i {
+    font-size: 1.1rem !important;
+    margin-right: 4px !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+}
+
+.nav-link span {
+    vertical-align: middle !important;
+}
+
+/* Cart Icon - Clean and Crisp */
+.cart-icon {
+    position: relative !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.cart-icon i {
+    font-size: 1.2rem !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.cart-icon:hover {
+    transform: scale(1.05) !important;
+}
+
+/* Cart Count Badge - Perfect Circle */
+.cart-count {
+    position: absolute !important;
+    top: 2px !important;
+    right: 4px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    border-radius: 50% !important;
+    padding: 0 4px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+}
+
+/* Dropdown Menu Alignment */
+.dropdown-menu {
+    margin-top: 8px !important;
+    border-radius: 8px !important;
+    padding: 8px 0 !important;
+}
+
+.dropdown-item {
+    padding: 8px 20px !important;
+    font-size: 0.95rem !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.dropdown-item i {
+    font-size: 1rem !important;
+    margin-right: 8px !important;
+}
+
+/* Navbar Toggler - Mobile */
+.navbar-toggler {
+    padding: 6px 10px !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none !important;
+}
+
+/* Scrolled State */
+.navbar.scrolled {
+    padding: 6px 0 !important;
+    min-height: 60px !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12) !important;
+}
+
+.navbar.scrolled .logo-icon {
+    width: 45px !important;
+    height: 45px !important;
+}
+
+.navbar.scrolled .brand-name {
+    font-size: 20px !important;
+}
+
+.navbar.scrolled .brand-slogan {
+    font-size: 12px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-nav-left,
+    .navbar-nav-right {
+        margin: 0 !important;
+        width: 100%;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        gap: 4px !important;
+        width: 100%;
+    }
+
+    .nav-link {
+        padding: 12px 20px !important;
+        width: 100%;
+        justify-content: flex-start !important;
+        border-radius: 8px;
+    }
+
+    .nav-link:hover {
+        background: rgba(255, 71, 87, 0.05);
+    }
+
+    .logo-icon {
+        width: 45px !important;
+        height: 45px !important;
+    }
+
+    .brand-name {
+        font-size: 20px !important;
+    }
+
+    .brand-slogan {
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar .container {
+        max-width: 100%;
+    }
+
+    .logo-icon {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .brand-name {
+        font-size: 18px !important;
+        letter-spacing: 1.5px !important;
+    }
+
+    .brand-slogan {
+        font-size: 11px !important;
+        letter-spacing: 1px !important;
+    }
+}
+
+
+/* Prevent content from going under sticky navbar */
+body {
+    padding-top: 0 !important;
+}
+
+.hero-section,
+main,
+section:first-of-type {
+    margin-top: 0 !important;
+}
+
+/* Ensure navbar stays on top and doesn't overlap */
+.navbar.sticky-top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+}
+
+/* Center logo with proper containment */
+.navbar-brand.logo-container {
+    pointer-events: auto !important;
+}
+
+.navbar-brand.logo-container:hover {
+    transform: translate(-50%, -50%) scale(1.02) !important;
+}
+
+
+/* Username Display in Navbar */
+#userDisplayName {
+    display: inline-block !important;
+    margin-left: 4px !important;
+    font-weight: 500 !important;
+    color: inherit !important;
+    max-width: 150px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+}
+
+#userDropdown {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+#userDropdown i {
+    flex-shrink: 0 !important;
+}
+
+/* Show dropdown by default, hide only when needed */
+#userDropdown.d-none {
+    display: none !important;
+}
+
+
+/* Track Order Button - Right Side Navbar */
+.navbar-nav-right .nav-item:first-child .nav-link {
+    padding: 8px 12px !important;
+    margin-right: 4px !important;
+}
+
+/* Remove underline from all navbar links */
+.navbar-nav .nav-link,
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus,
+.navbar-nav .nav-link:active,
+.navbar-nav .nav-link.active {
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+/* Ensure icons don't stretch */
+.nav-link i,
+.cart-icon i,
+#userDropdown i {
+    width: auto !important;
+    height: auto !important;
+    object-fit: none !important;
+}
+
+/* Right side navbar items spacing */
+.navbar-nav-right .nav-item {
+    margin: 0 2px !important;
+}
+
+/* Vertical alignment for all navbar items */
+.navbar-nav .nav-item,
+.navbar-nav .nav-link,
+.navbar-nav .dropdown {
+    display: flex !important;
+    align-items: center !important;
+}
+
+
+/* Cart SVG Icon Styling */
+.cart-svg-icon {
+    width: 24px !important;
+    height: 24px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+    filter: none !important;
+}
+
+/* Cart icon container adjustments for SVG */
+.cart-icon {
+    position: relative !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.cart-icon:hover .cart-svg-icon {
+    transform: scale(1.05) !important;
+    transition: transform 0.3s ease !important;
+}
+
+/* Ensure cart count badge stays in correct position with SVG */
+.cart-icon .cart-count {
+    position: absolute !important;
+    top: 2px !important;
+    right: 4px !important;
+}
+
+
+/* Search SVG Icon Styling */
+.search-svg-icon {
+    width: 20px !important;
+    height: 20px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+    filter: none !important;
+}
+
+/* Search icon container */
+.search-icon {
+    padding: 8px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.search-icon:hover .search-svg-icon {
+    transform: scale(1.1) !important;
+    transition: transform 0.3s ease !important;
+}

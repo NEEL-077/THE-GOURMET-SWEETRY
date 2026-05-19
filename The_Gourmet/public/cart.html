@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - The Gourmet Sweetry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- New Color Theme -->
+    <link rel="stylesheet" href="/css/new-theme.css">
+    <!-- Navbar Fix -->
+    <link rel="stylesheet" href="/css/navbar-fix.css">
+    <!-- Footer -->
+    <link rel="stylesheet" href="/css/footer.css">
+    <style>
+        /* Logo Styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 55px !important;
+            height: 55px !important;
+            transform-style: preserve-3d;
+            animation: float 3s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .brand-name {
+            font-size: 28px !important;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            color: #B8860B;
+            background: linear-gradient(135deg, #DAA520 0%, #B8860B 50%, #8B6914 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(184, 134, 11, 0.3);
+        }
+
+        .brand-slogan {
+            font-size: 14px !important;
+            color: #8B6914;
+            font-family: 'Cinzel', serif;
+            margin-top: -3px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* Enhanced Navbar Styles */
+        .navbar {
+            padding: 18px 0;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+            min-height: 80px;
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff4757 !important;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 10px 18px !important;
+            margin: 0 8px;
+            color: #2f3542 !important;
+            position: relative;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #ff4757;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ff4757 !important;
+        }
+
+        .nav-link i {
+            font-size: 1.3rem;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .navbar-nav .nav-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 5px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotateY(0);
+            }
+            50% {
+                transform: translateY(-5px) rotateY(180deg);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(255, 71, 87, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+                transform: scale(1.05);
+            }
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .quantity-control {
+            width: 120px;
+        }
+        
+        .weight-control {
+            width: 150px;
+        }
+        
+        .checkout-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-item {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .payment-method-select {
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method-select:hover {
+            border-color: #ff4757;
+        }
+
+        .payment-method-select.selected {
+            border-color: #ff4757;
+            background: #fff5f5;
+        }
+
+        #checkoutForm {
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Order Success Popup Styles */
+        .order-success-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .order-success-content {
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .order-success-popup.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .order-success-popup.active .order-success-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Update success checkmark styles */
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            background: #4BB543;
+            position: relative;
+            animation: scaleIn 0.3s ease-in-out forwards;
+        }
+
+        .success-checkmark svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 50px;
+            height: 50px;
+            animation: checkmark 0.5s ease-in-out 0.3s forwards;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        @keyframes checkmark {
+            from { transform: translate(-50%, -50%) scale(0); }
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .tracking-button {
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slide-up 0.5s ease 1.5s forwards;
+        }
+
+        @keyframes slide-up {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Multi-Step Checkout Styles */
+        .checkout-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .stepper-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stepper-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e9ecef;
+            border: 3px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .stepper-item.active .stepper-circle {
+            background: #0d6efd;
+            border-color: #0d6efd;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .stepper-item.completed .stepper-circle {
+            background: #198754;
+            border-color: #198754;
+            color: white;
+        }
+
+        .stepper-item.completed .stepper-number {
+            display: none;
+        }
+
+        .stepper-item.completed .stepper-check {
+            display: block !important;
+            font-size: 24px;
+        }
+
+        .stepper-label {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6c757d;
+            text-align: center;
+        }
+
+        .stepper-item.active .stepper-label {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .stepper-item.completed .stepper-label {
+            color: #198754;
+        }
+
+        .stepper-line {
+            flex: 1;
+            height: 3px;
+            background: #dee2e6;
+            margin: 0 10px;
+            position: relative;
+            top: -20px;
+        }
+
+        .stepper-item.completed ~ .stepper-line {
+            background: #198754;
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Stepper */
+        @media (max-width: 768px) {
+            .stepper-label {
+                font-size: 11px;
+            }
+            .stepper-circle {
+                width: 40px;
+                height: 40px;
+            }
+            .stepper-line {
+                margin: 0 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="successSound">
+        <source src="sounds/success.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Navbar -->
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand logo-container" href="/">
+                <div class="logo-icon">
+                    <img src="/img/TGS_T_500_500.png" alt="Gourmet Logo">
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">The Gourmet</span>
+                    <span class="brand-slogan">Sweetry</span>
+                </div>
+            </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Left side nav items -->
+            <ul class="navbar-nav navbar-nav-left align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about.html">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact.html">Contact</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" role="button">
+                        Products <i class="bi bi-chevron-down ms-1 small"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/#products" data-category="all">
+                                <i class="bi bi-circle-fill me-2 small"></i>All Products</a>
+                        </li>
+                        <li><a class="dropdown-item" href="/#products" data-category="Indian Authentic Sweet">
+                                <i class="bi bi-circle-fill me-2 small"></i>Indian Authentic Sweet</a>
+                        </li>
+                        <li><a class="dropdown-item" href="/#products" data-category="Middle Eastern Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>Middle Eastern Sweets</a>
+                        </li>
+                        <li><a class="dropdown-item" href="/#products" data-category="European Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>European Sweets</a>
+                        </li>
+                        <li><a class="dropdown-item" href="/#products" data-category="American Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>American Sweets</a>
+                        </li>
+                        <li><a class="dropdown-item" href="/#products" data-category="Australian / Oceania Sweets">
+                                <i class="bi bi-circle-fill me-2 small"></i>Australian / Oceania Sweets</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Right side nav items -->
+            <ul class="navbar-nav navbar-nav-right align-items-center ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/tracking.html">
+                        <i class="bi bi-geo-alt me-1"></i>Track Order
+                    </a>
+                </li>
+                <li class="nav-item dropdown" id="accountSection">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle me-1"></i>
+                        <span id="userDisplayName">Guest</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="/favorites.html">
+                                <i class="bi bi-heart me-2"></i>
+                                My Favorites
+                                <span class="badge bg-danger ms-2" id="favoritesCountDropdown">0</span>
+                            </a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <a class="dropdown-item login-another" href="#" onclick="handleSignOut(event)">
+                                <i class="bi bi-person-plus me-2"></i>
+                                Login or Create Account
+                            </a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="handleSignOut(event)">
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Sign Out
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link search-icon" href="#" onclick="toggleSearch(event)">
+                        <img src="/img/search.svg" alt="Search" class="search-svg-icon">
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link cart-icon" href="/cart.html">
+                        <img src="/img/cart.svg" alt="Cart" class="cart-svg-icon">
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="mb-4 text-center">Checkout</h2>
+        
+        <!-- Progress Stepper -->
+        <div class="checkout-stepper mb-5">
+            <div class="stepper-item active" data-step="1">
+                <div class="stepper-circle">
+                    <span class="stepper-number">1</span>
+                    <i class="bi bi-check stepper-check d-none"></i>
+                </div>
+                <div class="stepper-label">Cart Info</div>
+            </div>
+            <div class="stepper-line"></div>
+            <div class="stepper-item" data-step="2">
+                <div class="stepper-circle">
+                    <span class="stepper-number">2</span>
+                    <i class="bi bi-check stepper-check d-none"></i>
+                </div>
+                <div class="stepper-label">Customer Info</div>
+            </div>
+            <div class="stepper-line"></div>
+            <div class="stepper-item" data-step="3">
+                <div class="stepper-circle">
+                    <span class="stepper-number">3</span>
+                    <i class="bi bi-check stepper-check d-none"></i>
+                </div>
+                <div class="stepper-label">Shipping</div>
+            </div>
+            <div class="stepper-line"></div>
+            <div class="stepper-item" data-step="4">
+                <div class="stepper-circle">
+                    <span class="stepper-number">4</span>
+                    <i class="bi bi-check stepper-check d-none"></i>
+                </div>
+                <div class="stepper-label">Payment</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Cart Info -->
+        <div class="step-content active" id="step1">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4"><i class="bi bi-cart3 me-2"></i>Your Cart</h4>
+                            <div id="cartItems">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card shadow-sm sticky-top" style="top: 20px;">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Order Summary</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span>₹<span id="subtotal">0</span></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Delivery:</span>
+                                <span class="text-success">FREE</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>Total:</strong>
+                                <strong class="text-primary">₹<span id="total">0</span></strong>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="nextStep()">
+                                Continue to Customer Info <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Customer Info -->
+        <div class="step-content" id="step2">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4"><i class="bi bi-person me-2"></i>Customer Information</h4>
+                            <form id="customerInfoForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="userName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="userEmail" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="userPhone" required pattern="[0-9]{10}">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Alternative Phone</label>
+                                        <input type="tel" class="form-control" id="userAltPhone" pattern="[0-9]{10}">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Special Instructions (Optional)</label>
+                                    <textarea class="form-control" id="specialInstructions" rows="3" placeholder="Any special delivery instructions..."></textarea>
+                                </div>
+                            </form>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button class="btn btn-outline-secondary" onclick="previousStep()">
+                                    <i class="bi bi-arrow-left me-2"></i>Back
+                                </button>
+                                <button class="btn btn-primary" onclick="nextStep()">
+                                    Continue to Shipping <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Shipping Address -->
+        <div class="step-content" id="step3">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4"><i class="bi bi-geo-alt me-2"></i>Shipping Address</h4>
+                            <form id="shippingForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Address Line 1 *</label>
+                                    <input type="text" class="form-control" id="userAddress" required placeholder="House No., Building Name">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address Line 2</label>
+                                    <input type="text" class="form-control" id="userAddress2" placeholder="Road Name, Area, Colony">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">City *</label>
+                                        <input type="text" class="form-control" id="userCity" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">State *</label>
+                                        <input type="text" class="form-control" id="userState" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">PIN Code *</label>
+                                        <input type="text" class="form-control" id="userPincode" required pattern="[0-9]{6}">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Country</label>
+                                        <input type="text" class="form-control" id="userCountry" value="India" readonly>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address Type</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="addressType" id="addressHome" value="home" checked>
+                                        <label class="btn btn-outline-primary" for="addressHome">
+                                            <i class="bi bi-house me-1"></i>Home
+                                        </label>
+                                        <input type="radio" class="btn-check" name="addressType" id="addressWork" value="work">
+                                        <label class="btn btn-outline-primary" for="addressWork">
+                                            <i class="bi bi-briefcase me-1"></i>Work
+                                        </label>
+                                        <input type="radio" class="btn-check" name="addressType" id="addressOther" value="other">
+                                        <label class="btn btn-outline-primary" for="addressOther">
+                                            <i class="bi bi-geo me-1"></i>Other
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-check mb-3" id="saveAddressOption" style="display: none;">
+                                    <input class="form-check-input" type="checkbox" id="saveAddress">
+                                    <label class="form-check-label" for="saveAddress">
+                                        Save this address for future orders
+                                    </label>
+                                </div>
+                            </form>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button class="btn btn-outline-secondary" onclick="previousStep()">
+                                    <i class="bi bi-arrow-left me-2"></i>Back
+                                </button>
+                                <button class="btn btn-primary" onclick="nextStep()">
+                                    Continue to Payment <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Payment -->
+        <div class="step-content" id="step4">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3"><i class="bi bi-credit-card me-2"></i>Payment Method</h5>
+                            <div class="payment-method-select selected" onclick="selectPaymentMethod('cod')">
+                                <input type="radio" name="paymentMethod" id="paymentCOD" value="cod" checked>
+                                <label class="ms-2" for="paymentCOD">
+                                    <strong>Cash on Delivery</strong>
+                                    <br><small class="text-muted">Pay when you receive</small>
+                                </label>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="termsConditions" required>
+                                <label class="form-check-label" for="termsConditions">
+                                    I agree to the <a href="#" class="text-primary">Terms & Conditions</a>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card shadow-sm sticky-top" style="top: 20px;">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Order Summary</h5>
+                            <div id="orderSummaryDetails"></div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span>₹<span id="finalSubtotal">0</span></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Delivery:</span>
+                                <span class="text-success">FREE</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>Total Amount:</strong>
+                                <strong class="text-primary fs-4">₹<span id="finalTotal">0</span></strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary" onclick="previousStep()">
+                                    <i class="bi bi-arrow-left"></i>
+                                </button>
+                                <button class="btn btn-success flex-grow-1 ms-2" onclick="placeOrder()">
+                                    <i class="bi bi-check-circle me-2"></i>Place Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-success-popup">
+        <div class="order-success-content">
+            <div class="success-checkmark">
+                <svg viewBox="0 0 24 24">
+                    <path fill="none" stroke="#FFFFFF" 
+                          stroke-width="2" 
+                          stroke-linecap="round" 
+                          stroke-linejoin="round"
+                          d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h2 class="mb-4">Order Placed Successfully!</h2>
+            <p class="text-muted mb-4">Your order has been confirmed and will be delivered soon.</p>
+            <div class="tracking-button">
+                <a href="#" id="trackOrderButton" class="btn btn-primary btn-lg">
+                    <i class="bi bi-geo-alt me-2"></i>Track Order
+                </a>
+            </div>
+            
+            <!-- Add Done button -->
+            <button class="done-button" onclick="handleDone()">
+                <i class="bi bi-check2-circle me-2"></i>Done
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Multi-Step Checkout Variables
+        let currentStep = 1;
+        const totalSteps = 4;
+        
+        // Get cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        // Step Navigation Functions
+        function showStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show current step
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            
+            // Update stepper UI
+            document.querySelectorAll('.stepper-item').forEach((item, index) => {
+                const step = index + 1;
+                item.classList.remove('active', 'completed');
+                
+                if (step < stepNumber) {
+                    item.classList.add('completed');
+                } else if (step === stepNumber) {
+                    item.classList.add('active');
+                }
+            });
+            
+            currentStep = stepNumber;
+            
+            // Update summary in step 4
+            if (stepNumber === 4) {
+                updateOrderSummary();
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep() {
+            if (validateCurrentStep()) {
+                saveStepData();
+                if (currentStep < totalSteps) {
+                    showStep(currentStep + 1);
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        function validateCurrentStep() {
+            switch(currentStep) {
+                case 1:
+                    if (cart.length === 0) {
+                        alert('Your cart is empty! Please add items to continue.');
+                        return false;
+                    }
+                    return true;
+                    
+                case 2:
+                    const name = document.getElementById('userName').value.trim();
+                    const email = document.getElementById('userEmail').value.trim();
+                    const phone = document.getElementById('userPhone').value.trim();
+                    
+                    if (!name || !email || !phone) {
+                        alert('Please fill in all required customer information fields.');
+                        return false;
+                    }
+                    
+                    if (!/^[0-9]{10}$/.test(phone)) {
+                        alert('Please enter a valid 10-digit phone number.');
+                        return false;
+                    }
+                    
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        alert('Please enter a valid email address.');
+                        return false;
+                    }
+                    return true;
+                    
+                case 3:
+                    const address = document.getElementById('userAddress').value.trim();
+                    const city = document.getElementById('userCity').value.trim();
+                    const state = document.getElementById('userState').value.trim();
+                    const pincode = document.getElementById('userPincode').value.trim();
+                    
+                    if (!address || !city || !state || !pincode) {
+                        alert('Please fill in all required shipping address fields.');
+                        return false;
+                    }
+                    
+                    if (!/^[0-9]{6}$/.test(pincode)) {
+                        alert('Please enter a valid 6-digit PIN code.');
+                        return false;
+                    }
+                    return true;
+                    
+                case 4:
+                    const termsAccepted = document.getElementById('termsConditions').checked;
+                    if (!termsAccepted) {
+                        alert('Please accept the Terms & Conditions to proceed.');
+                        return false;
+                    }
+                    return true;
+                    
+                default:
+                    return true;
+            }
+        }
+
+        function saveStepData() {
+            const checkoutData = {
+                customerInfo: {
+                    name: document.getElementById('userName')?.value || '',
+                    email: document.getElementById('userEmail')?.value || '',
+                    phone: document.getElementById('userPhone')?.value || '',
+                    altPhone: document.getElementById('userAltPhone')?.value || '',
+                    specialInstructions: document.getElementById('specialInstructions')?.value || ''
+                },
+                shippingAddress: {
+                    address1: document.getElementById('userAddress')?.value || '',
+                    address2: document.getElementById('userAddress2')?.value || '',
+                    city: document.getElementById('userCity')?.value || '',
+                    state: document.getElementById('userState')?.value || '',
+                    pincode: document.getElementById('userPincode')?.value || '',
+                    country: document.getElementById('userCountry')?.value || 'India',
+                    type: document.querySelector('input[name="addressType"]:checked')?.value || 'home'
+                },
+                paymentMethod: document.querySelector('input[name="paymentMethod"]:checked')?.value || 'prepaid'
+            };
+            
+            localStorage.setItem('checkoutData', JSON.stringify(checkoutData));
+        }
+
+        function loadStepData() {
+            const savedData = localStorage.getItem('checkoutData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                // Load customer info
+                if (data.customerInfo) {
+                    document.getElementById('userName').value = data.customerInfo.name || '';
+                    document.getElementById('userEmail').value = data.customerInfo.email || '';
+                    document.getElementById('userPhone').value = data.customerInfo.phone || '';
+                    document.getElementById('userAltPhone').value = data.customerInfo.altPhone || '';
+                    document.getElementById('specialInstructions').value = data.customerInfo.specialInstructions || '';
+                }
+                
+                // Load shipping address
+                if (data.shippingAddress) {
+                    document.getElementById('userAddress').value = data.shippingAddress.address1 || '';
+                    document.getElementById('userAddress2').value = data.shippingAddress.address2 || '';
+                    document.getElementById('userCity').value = data.shippingAddress.city || '';
+                    document.getElementById('userState').value = data.shippingAddress.state || '';
+                    document.getElementById('userPincode').value = data.shippingAddress.pincode || '';
+                }
+            }
+        }
+
+        function updateOrderSummary() {
+            const summaryDiv = document.getElementById('orderSummaryDetails');
+            const total = cart.reduce((sum, item) => {
+                const isKgUnit = (item.unit === 'kg' || !item.unit);
+                const itemTotal = isKgUnit
+                    ? item.price * (item.weight || 0.25)
+                    : item.price * (item.quantity || 1);
+                return sum + itemTotal;
+            }, 0);
+            
+            summaryDiv.innerHTML = `
+                <div class="mb-3">
+                    <h6 class="text-muted mb-2">Items (${cart.length})</h6>
+                    ${cart.map(item => {
+                        const isKgUnit = (item.unit === 'kg' || !item.unit);
+                        const quantity = isKgUnit ? (item.weight || 0.25) : (item.quantity || 1);
+                        const unitDisplay = isKgUnit ? `(${quantity}kg)` : `(x${quantity})`;
+                        const itemPrice = item.price * quantity;
+                        
+                        return `
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>${item.name} ${unitDisplay}</span>
+                                <span>₹${itemPrice.toFixed(2)}</span>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            
+            document.getElementById('finalSubtotal').textContent = total.toFixed(2);
+            document.getElementById('finalTotal').textContent = total.toFixed(2);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load cart and update UI
+            updateCartUI();
+            updateTotals();
+            
+            // Load saved checkout data
+            loadStepData();
+            
+            // Show first step
+            showStep(1);
+            
+            // Check if user is logged in and show save address option
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            if (user) {
+                const saveAddressOption = document.getElementById('saveAddressOption');
+                if (saveAddressOption) {
+                    saveAddressOption.style.display = 'block';
+                }
+                // Auto-fill user data if available
+                const userNameField = document.getElementById('userName');
+                const userEmailField = document.getElementById('userEmail');
+                const userPhoneField = document.getElementById('userPhone');
+                
+                if (userNameField && user.displayName) userNameField.value = user.displayName;
+                if (userEmailField && user.email) userEmailField.value = user.email;
+                if (userPhoneField && user.phoneNumber) userPhoneField.value = user.phoneNumber;
+            }
+        });
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-cart-x fs-1 text-muted"></i>
+                        <h4 class="mt-3">Your cart is empty</h4>
+                        <a href="/" class="btn btn-primary mt-3">Continue Shopping</a>
+                    </div>
+                `;
+                updateTotals();
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="d-flex gap-3">
+                        <img src="${item.image}" 
+                             alt="${item.name}" 
+                             class="cart-item-image">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <h5>${item.name}</h5>
+                                <button class="btn btn-sm btn-outline-danger" 
+                                        onclick="removeFromCart('${item._id}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                            <p class="text-muted mb-2">₹${item.price}/${item.unit}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                ${(item.unit === 'kg' || !item.unit) ? `
+                                    <div class="input-group weight-control">
+                                        <span class="input-group-text">KG</span>
+                                        <input type="number" 
+                                               class="form-control" 
+                                               value="${item.weight || 0.25}"
+                                               min="0.25" 
+                                               step="0.25"
+                                               onchange="updateWeight('${item._id}', this.value)">
+                                    </div>
+                                ` : `
+                                    <div class="input-group quantity-control">
+                                        <button class="btn btn-outline-secondary" 
+                                                onclick="updateQuantity('${item._id}', -1)">-</button>
+                                        <span class="input-group-text">${item.quantity || 1}</span>
+                                        <button class="btn btn-outline-secondary" 
+                                                onclick="updateQuantity('${item._id}', 1)">+</button>
+                                    </div>
+                                `}
+                                <h6 class="mb-0">₹${calculateItemTotal(item).toFixed(2)}</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateTotals();
+        }
+
+        function calculateItemTotal(item) {
+            return item.price * ((item.unit === 'kg' || !item.unit) ? (item.weight || 0.25) : (item.quantity || 1));
+        }
+
+        function updateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + calculateItemTotal(item), 0);
+            
+            // Update Step 1 totals
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total');
+            if (subtotalEl) subtotalEl.textContent = subtotal.toFixed(2);
+            if (totalEl) totalEl.textContent = subtotal.toFixed(2);
+            
+            // Update Step 4 totals
+            const finalSubtotalEl = document.getElementById('finalSubtotal');
+            const finalTotalEl = document.getElementById('finalTotal');
+            if (finalSubtotalEl) finalSubtotalEl.textContent = subtotal.toFixed(2);
+            if (finalTotalEl) finalTotalEl.textContent = subtotal.toFixed(2);
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item._id !== itemId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateWeight(itemId, weight) {
+            const item = cart.find(i => i._id === itemId);
+            if (item) {
+                item.weight = Math.max(0.25, parseFloat(weight));
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+            }
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = cart.find(i => i._id === itemId);
+            if (item) {
+                item.quantity = Math.max(1, (item.quantity || 1) + change);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+            }
+        }
+
+        function showCheckoutForm() {
+            const userData = localStorage.getItem('user');
+            if (!userData) {
+                window.location.href = '/auth.html?redirect=cart';
+                return;
+            }
+
+            document.getElementById('checkoutForm').style.display = 'block';
+            document.getElementById('checkoutButton').style.display = 'none';
+
+            // Pre-fill user details
+            const user = JSON.parse(userData);
+            document.getElementById('userName').value = user.displayName || '';
+            document.getElementById('userEmail').value = user.email || '';
+        }
+
+        function selectPaymentMethod(method) {
+            document.querySelectorAll('.payment-method-select').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            document.querySelector(`input[value="${method}"]`).checked = true;
+        }
+
+        // Place Order Function (called from Step 4)
+        function placeOrder() {
+            if (!validateCurrentStep()) {
+                return;
+            }
+            saveStepData();
+            handleCashOnDelivery();
+        }
+
+        function showSuccessPopup(orderId) {
+            const popup = document.querySelector('.order-success-popup');
+            const trackButton = document.getElementById('trackOrderButton');
+            const sound = document.getElementById('successSound');
+            
+            // Show popup
+            popup.classList.add('active');
+            
+            // Play success sound
+            sound.volume = 1;
+            sound.currentTime = 0;
+            sound.play().catch(error => console.log("Sound play failed:", error));
+            
+            // Update tracking button href
+            trackButton.href = `/tracking.html?id=${orderId}`;
+        }
+
+        // Add new function to handle Done button click
+        function handleDone() {
+            const trackButton = document.getElementById('trackOrderButton');
+            window.location.href = trackButton.href;
+        }
+
+        function handleCashOnDelivery() {
+            const submitBtn = document.querySelector('.btn-success');
+            if (!submitBtn) {
+                console.error('Submit button not found');
+                return;
+            }
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Processing...';
+
+            // Get user safely
+            const userStr = localStorage.getItem('user');
+            const user = userStr ? JSON.parse(userStr) : null;
+
+            const orderData = {
+                orderId: `COD${Date.now()}`,
+                userId: user ? user.uid : 'guest',
+                customerDetails: {
+                    name: document.getElementById('userName').value,
+                    email: document.getElementById('userEmail').value,
+                    phone: document.getElementById('userPhone').value,
+                    address: document.getElementById('userAddress').value,
+                    city: document.getElementById('userCity').value,
+                    state: document.getElementById('userState').value
+                },
+                items: cart,
+                totalAmount: parseFloat(document.getElementById('finalTotal').textContent),
+                paymentMethod: 'cod',
+                status: 'pending',
+                orderDate: new Date().toISOString()
+            };
+
+            // Save COD order to database
+            fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Generate receipt
+                    generateReceipt({ 
+                        orderId: orderData.orderId,
+                        paymentMethod: 'COD'
+                    }, orderData.customerDetails);
+                    
+                    // Clear cart
+                    cart = [];
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    
+                    // Show success popup
+                    showSuccessPopup(orderData.orderId);
+                } else {
+                    throw new Error(data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Order save error:', error);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Place Order';
+                alert('Error placing order. Please try again.');
+            });
+        }
+
+        // Add receipt generation function
+        function generateReceipt(response, customerDetails) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Add receipt content
+            doc.setFontSize(20);
+            doc.text('The Gourmet Sweetry', 105, 20, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.text(`Order ID: ${response.orderId}`, 20, 40);
+            doc.text(`Date: ${new Date().toLocaleString()}`, 20, 50);
+            doc.text(`Payment Method: ${response.paymentMethod || 'Cash on Delivery'}`, 20, 60);
+            
+            // Customer details
+            doc.text('Customer Details:', 20, 80);
+            doc.text(`Name: ${customerDetails.name}`, 20, 90);
+            doc.text(`Phone: ${customerDetails.phone}`, 20, 100);
+            doc.text(`Address: ${customerDetails.address}`, 20, 110);
+            
+            // Order items
+            doc.text('Order Items:', 20, 130);
+            let y = 140;
+            cart.forEach(item => {
+                const quantity = item.unit === 'kg' ? `${item.weight}kg` : `${item.quantity} pcs`;
+                doc.text(`${item.name} - ${quantity} x ₹${item.price}`, 20, y);
+                y += 10;
+            });
+            
+            // Total
+            doc.text(`Total Amount: ₹${document.getElementById('total').textContent}`, 20, y + 10);
+            
+            // Save PDF
+            doc.save(`gourmet-receipt-${response.orderId}.pdf`);
+        }
+
+    </script>
+
+    <!-- Import your existing payment handling code -->
+    <script src="/js/main.js"></script>
+    
+    <!-- Global Auth Navbar Script -->
+    <script type="module" src="/js/auth-navbar.js"></script>
+    <!-- Shared Footer -->
+    <script src="/js/footer.js"></script>
+</body>
+</html>
+
