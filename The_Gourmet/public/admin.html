@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --creamy-vanilla: #F7F1E5;
@@ -290,6 +291,110 @@
                 padding: 6px 15px;
             }
         }
+
+        /* ===== Dashboard Styles ===== */
+        .dashboard-header {
+            margin-bottom: 30px;
+        }
+        .dashboard-header h2 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            color: var(--deep-chocolate);
+            font-size: 1.8rem;
+        }
+        .dashboard-header p {
+            color: var(--rose-gold);
+            font-size: 0.95rem;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 10px;
+        }
+        .dash-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 26px 24px;
+            border: 1px solid var(--rose-gold);
+            box-shadow: 0 4px 18px rgba(199, 63, 71, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .dash-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            border-radius: 14px 0 0 14px;
+        }
+        .dash-card:nth-child(1)::before { background: var(--maraschino-cherry); }
+        .dash-card:nth-child(2)::before { background: var(--deep-chocolate); }
+        .dash-card:nth-child(3)::before { background: #e67e22; }
+        .dash-card:nth-child(4)::before { background: #27ae60; }
+        .dash-card:nth-child(5)::before { background: var(--rose-gold); }
+        .dash-card:nth-child(6)::before { background: #2980b9; }
+        .dash-card:nth-child(7)::before { background: #8e44ad; }
+        .dash-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(199, 63, 71, 0.15);
+            cursor: pointer;
+        }
+        .dash-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .dash-card:nth-child(1) .dash-card-icon { background: linear-gradient(135deg, var(--maraschino-cherry), var(--rose-gold)); }
+        .dash-card:nth-child(2) .dash-card-icon { background: linear-gradient(135deg, var(--deep-chocolate), #5a2d2d); }
+        .dash-card:nth-child(3) .dash-card-icon { background: linear-gradient(135deg, #e67e22, #f39c12); }
+        .dash-card:nth-child(4) .dash-card-icon { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .dash-card:nth-child(5) .dash-card-icon { background: linear-gradient(135deg, var(--rose-gold), var(--maraschino-cherry)); }
+        .dash-card:nth-child(6) .dash-card-icon { background: linear-gradient(135deg, #2980b9, #3498db); }
+        .dash-card:nth-child(7) .dash-card-icon { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        .dash-card-info h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--deep-chocolate);
+            margin: 0;
+            line-height: 1.1;
+        }
+        .dash-card-info p {
+            font-size: 0.85rem;
+            color: var(--rose-gold);
+            margin: 4px 0 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+        .dash-card .dash-spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--rose-gold);
+            border-top-color: var(--maraschino-cherry);
+            border-radius: 50%;
+            animation: dashSpin 0.7s linear infinite;
+        }
+        @keyframes dashSpin {
+            to { transform: rotate(360deg); }
+        }
+        @media (max-width: 576px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -384,8 +489,18 @@
             </div>
             <ul class="sidebar-menu">
                 <li>
-                    <a href="#" class="active" onclick="showTab('products')">
-                        <i class="bi bi-box-seam"></i> Products
+                    <a href="#" class="active" onclick="showTab('dashboard')">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showTab('products')">
+                        <i class="bi bi-list-ul"></i> All Products
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showTab('add-product')">
+                        <i class="bi bi-plus-circle"></i> Add New Product
                     </a>
                 </li>
                 <li>
@@ -399,18 +514,24 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#" onclick="showPanel('coupons')">
-                        <i class="bi bi-tag"></i> Discount Coupons
+                    <a href="#" onclick="showTab('revenue')">
+                        <i class="bi bi-graph-up"></i> Revenue Details
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" onclick="showPanel('coupons')">
-                        <i class="bi bi-ticket-perforated"></i> Discount Coupons
-                    </a>
-                </li>
+
                 <li>
                     <a href="#" onclick="showTab('advertisements')">
                         <i class="bi bi-megaphone"></i> Advertisements
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showTab('newsletter')">
+                        <i class="bi bi-envelope-paper"></i> Newsletter Subs
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showTab('users')">
+                        <i class="bi bi-people"></i> Registered Users
                     </a>
                 </li>
             </ul>
@@ -418,11 +539,149 @@
 
         <!-- Main Content -->
         <div class="main-content">
-            <!-- Products Tab -->
-            <div id="products" class="tab-content active">
-                <h2>The Gourmet Admin Panel</h2>
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+                    <p>Welcome back! Here's an overview of your store.</p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dash-card" onclick="showTab('products')" title="View Products">
+                        <div class="dash-card-icon"><i class="bi bi-box-seam"></i></div>
+                        <div class="dash-card-info">
+                            <h3 id="dashTotalProducts"><div class="dash-spinner"></div></h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="dash-card" onclick="showTab('active-orders')" title="View All Orders">
+                        <div class="dash-card-icon"><i class="bi bi-receipt"></i></div>
+                        <div class="dash-card-info">
+                            <h3 id="dashTotalOrders"><div class="dash-spinner"></div></h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="dash-card" onclick="showTab('active-orders')" title="View Active Orders">
+                        <div class="dash-card-icon"><i class="bi bi-clock-history"></i></div>
+                        <div class="dash-card-info">
+                            <h3 id="dashActiveOrders"><div class="dash-spinner"></div></h3>
+                            <p>Active Orders</p>
+                        </div>
+                    </div>
+                    <div class="dash-card" onclick="showTab('completed-orders')" title="View Completed Orders">
+                        <div class="dash-card-icon"><i class="bi bi-check2-circle"></i></div>
+                        <div class="dash-card-info">
+                            <h3 id="dashCompletedOrders"><div class="dash-spinner"></div></h3>
+                            <p>Completed Orders</p>
+                        </div>
+                    </div>
+                    <div class="dash-card" onclick="showTab('revenue')" title="View Revenue Details">
+                        <div class="dash-card-icon"><i class="bi bi-currency-rupee"></i></div>
+                        <div class="dash-card-info">
+                            <h3 id="dashRevenue"><div class="dash-spinner"></div></h3>
+                            <p>Estimated Revenue</p>
+                        </div>
+                    </div>
+                    <div class="dash-card" onclick="showTab('users')" title="View Registered Users">
+                        <div class="dash-card-icon"><i class="bi bi-people"></i></div>
+                        <div class="dash-card-info">
+                            <h3 id="dashUsers"><div class="dash-spinner"></div></h3>
+                            <p>Registered Users</p>
+                        </div>
+                    </div>
+                    <div class="dash-card" onclick="showTab('newsletter')" title="View Newsletter Subscribers">
+                        <div class="dash-card-icon"><i class="bi bi-envelope-paper"></i></div>
+                        <div class="dash-card-info">
+                            <h3 id="dashNewsletter"><div class="dash-spinner"></div></h3>
+                            <p>Newsletter Subs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Tab -->
+            <div id="revenue" class="tab-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-graph-up me-2"></i>Revenue Details</h2>
+                    <h4 class="text-danger mb-0" id="totalRevenueBadge">₹0</h4>
+                </div>
                 
-                <form id="sweetForm" class="mt-4" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-lg-12 mb-4">
+                        <div class="bg-white rounded-3 shadow-sm border p-4" style="border-color: var(--rose-gold) !important;">
+                            <h5 class="mb-3" style="color: var(--deep-chocolate); font-family: 'Cinzel', serif;">Revenue Trend (Last 7 Days)</h5>
+                            <canvas id="revenueChart" height="100"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive bg-white rounded-3 shadow-sm border" style="border-color: var(--rose-gold) !important;">
+                    <table class="table table-hover mb-0" style="min-width: 600px;">
+                        <thead style="background-color: var(--navbar-bg);">
+                            <tr>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Order ID</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Date</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Customer</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revenueTableBody">
+                            <tr><td colspan="4" class="text-center text-muted py-4">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Newsletter Subscribers Tab -->
+            <div id="newsletter" class="tab-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-envelope-paper me-2"></i>Newsletter Subscribers</h2>
+                    <span class="badge bg-danger fs-6" id="dashNlBadge">0 Total</span>
+                </div>
+                <div class="table-responsive bg-white rounded-3 shadow-sm border" style="border-color: var(--rose-gold) !important;">
+                    <table class="table table-hover mb-0" style="min-width: 600px;">
+                        <thead style="background-color: var(--navbar-bg);">
+                            <tr>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">#</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Email Address</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Subscribed On</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashNlTable">
+                            <tr><td colspan="4" class="text-center text-muted py-4">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Registered Users Tab -->
+            <div id="users" class="tab-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-people me-2"></i>Registered Users</h2>
+                    <span class="badge bg-primary fs-6" id="dashUsersBadge">0 Total</span>
+                </div>
+                <div class="table-responsive bg-white rounded-3 shadow-sm border" style="border-color: var(--rose-gold) !important;">
+                    <table class="table table-hover mb-0" style="min-width: 600px;">
+                        <thead style="background-color: var(--navbar-bg);">
+                            <tr>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">#</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Full Name</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Email Address</th>
+                                <th class="py-3 px-4 border-bottom" style="color: var(--deep-chocolate);">Joined Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashUsersTable">
+                            <tr><td colspan="4" class="text-center text-muted py-4">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Product Tab -->
+            <div id="add-product" class="tab-content">
+                <h2><i class="bi bi-plus-circle me-2"></i>Add New Product</h2>
+                
+                <form id="sweetForm" class="mt-4 bg-white p-4 rounded-3 shadow-sm border" style="border-color: var(--rose-gold) !important; max-width: 800px;" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label class="form-label">Name</label>
                         <input type="text" class="form-control" name="name" required>
@@ -496,11 +755,20 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Add Glacé</button>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
                 </form>
+            </div>
 
-                <div class="mt-5">
-                    <h3 class="mb-3">Sweet Items List</h3>
+            <!-- All Products Tab -->
+            <div id="products" class="tab-content">
+                <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+                    <h2><i class="bi bi-list-ul me-2"></i>Sweet Items List</h2>
+                    <button class="btn btn-primary" onclick="showTab('add-product')">
+                        <i class="bi bi-plus-lg"></i> Add New
+                    </button>
+                </div>
+                
+                <div class="mt-3">
                     
                     <!-- Horizontal Category Filter Tabs -->
                     <div class="mb-4">
@@ -984,14 +1252,15 @@
                 if (data.success) {
                     this.reset();
                     loadSweets();
-                    alert('Sweet added successfully!');
+                    showTab('products');
+                    showNotification('Sweet added successfully!', 'success');
                 } else {
                     throw new Error(data.error || 'Failed to add sweet');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert('Error adding sweet: ' + error.message);
+                showNotification('Error adding sweet: ' + error.message, 'danger');
             })
             .finally(() => {
                 submitButton.disabled = false;
@@ -1130,7 +1399,9 @@
             });
 
             // Load appropriate data based on tab
-            if (tabId === 'advertisements') {
+            if (['dashboard', 'revenue', 'newsletter', 'users'].includes(tabId)) {
+                loadDashboard();
+            } else if (tabId === 'advertisements') {
                 loadAdvertisements();
             } else if (tabId === 'active-orders') {
                 loadActiveOrders();
@@ -1322,16 +1593,191 @@
             });
         });
 
+        // ===== Dashboard data loader =====
+        async function loadDashboard() {
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            try {
+                // Fetch all data in parallel
+                const [sweetsRes, allOrdersRes, activeOrdersRes, completedOrdersRes, usersRes, newsletterRes] = await Promise.all([
+                    fetch('/api/sweets').then(r => r.json()).catch(() => ({ success: false })),
+                    fetch('/api/orders').then(r => r.json()).catch(() => []),
+                    fetch('/api/orders?status=active').then(r => r.json()).catch(() => []),
+                    fetch('/api/orders?status=delivered').then(r => r.json()).catch(() => []),
+                    fetch('/api/users').then(r => r.json()).catch(() => ({ success: false, count: 0 })),
+                    fetch('/api/newsletter/subscribers').then(r => r.json()).catch(() => ({ success: false, count: 0 }))
+                ]);
+
+                // Total Products
+                const productsCount = (sweetsRes.success && Array.isArray(sweetsRes.data)) ? sweetsRes.data.length : 0;
+                setVal('dashTotalProducts', productsCount);
+
+                // Orders (the /api/orders endpoint returns a plain array)
+                const allOrders = Array.isArray(allOrdersRes) ? allOrdersRes : (Array.isArray(allOrdersRes.data) ? allOrdersRes.data : []);
+                const activeOrders = Array.isArray(activeOrdersRes) ? activeOrdersRes : (Array.isArray(activeOrdersRes.data) ? activeOrdersRes.data : []);
+                const completedOrders = Array.isArray(completedOrdersRes) ? completedOrdersRes : (Array.isArray(completedOrdersRes.data) ? completedOrdersRes.data : []);
+
+                setVal('dashTotalOrders', allOrders.length);
+                setVal('dashActiveOrders', activeOrders.length);
+                setVal('dashCompletedOrders', completedOrders.length);
+
+                // Revenue (sum of totalAmount from all orders)
+                const revenue = allOrders.reduce((sum, o) => sum + (parseFloat(o.totalAmount) || 0), 0);
+                const formattedRev = '\u20B9' + revenue.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                setVal('dashRevenue', formattedRev);
+                setVal('totalRevenueBadge', 'Total: ' + formattedRev);
+
+                // --- Populate Revenue Chart and Table ---
+                
+                // Group by Date for Chart (Last 7 Days)
+                const revByDate = {};
+                for(let i=6; i>=0; i--) {
+                    const d = new Date();
+                    d.setDate(d.getDate() - i);
+                    revByDate[d.toLocaleDateString('en-IN')] = 0;
+                }
+
+                allOrders.forEach(o => {
+                    if(o.orderDate) {
+                        const dStr = new Date(o.orderDate).toLocaleDateString('en-IN');
+                        if(revByDate[dStr] !== undefined) {
+                            revByDate[dStr] += parseFloat(o.totalAmount) || 0;
+                        }
+                    }
+                });
+                
+                const chartLabels = Object.keys(revByDate);
+                const chartData = Object.values(revByDate);
+
+                if(window.revenueChartInstance) window.revenueChartInstance.destroy();
+                const ctx = document.getElementById('revenueChart');
+                if (ctx) {
+                    window.revenueChartInstance = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: chartLabels,
+                            datasets: [{
+                                label: 'Revenue (₹)',
+                                data: chartData,
+                                borderColor: '#C73F47',
+                                backgroundColor: 'rgba(199, 63, 71, 0.1)',
+                                borderWidth: 2,
+                                fill: true,
+                                tension: 0.3
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: { display: false }
+                            },
+                            scales: {
+                                y: { beginAtZero: true }
+                            }
+                        }
+                    });
+                }
+
+                // Populate Revenue Table (sort by newest first)
+                const revTableBody = document.getElementById('revenueTableBody');
+                if (revTableBody) {
+                    if (allOrders.length === 0) {
+                        revTableBody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No orders yet</td></tr>';
+                    } else {
+                        const sortedOrders = [...allOrders].sort((a,b) => new Date(b.orderDate) - new Date(a.orderDate));
+                        revTableBody.innerHTML = sortedOrders.map(o => {
+                            const date = o.orderDate ? new Date(o.orderDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '--';
+                            const amount = '\u20B9' + (parseFloat(o.totalAmount) || 0).toLocaleString('en-IN');
+                            const orderIdDisplay = o.orderId || ('#' + (o._id ? o._id.substring(o._id.length-6) : '----'));
+                            return `<tr>
+                                <td class="px-4 align-middle fw-medium">${orderIdDisplay}</td>
+                                <td class="px-4 align-middle">${date}</td>
+                                <td class="px-4 align-middle">${o.customerDetails?.name || '--'}</td>
+                                <td class="px-4 align-middle fw-bold text-success">${amount}</td>
+                            </tr>`;
+                        }).join('');
+                    }
+                }
+                // --- End Revenue ---
+
+                // Users
+                const usersCount = usersRes.success ? (usersRes.count || (Array.isArray(usersRes.data) ? usersRes.data.length : 0)) : 0;
+                setVal('dashUsers', usersCount);
+
+                // Newsletter
+                const nlCount = newsletterRes.success ? (newsletterRes.count || (Array.isArray(newsletterRes.data) ? newsletterRes.data.length : 0)) : 0;
+                setVal('dashNewsletter', nlCount);
+
+                // ===== Populate detail tables =====
+
+                // Newsletter subscribers table
+                const nlTableBody = document.getElementById('dashNlTable');
+                const nlBadge = document.getElementById('dashNlBadge');
+                const nlData = (newsletterRes.success && Array.isArray(newsletterRes.data)) ? newsletterRes.data : [];
+                if (nlBadge) nlBadge.textContent = nlData.length + ' Total';
+                if (nlTableBody) {
+                    if (nlData.length === 0) {
+                        nlTableBody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No newsletter subscribers yet</td></tr>';
+                    } else {
+                        nlTableBody.innerHTML = nlData.map((sub, i) => {
+                            const date = sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '--';
+                            const status = sub.isActive !== false
+                                ? '<span class="badge bg-success">Active</span>'
+                                : '<span class="badge bg-secondary">Inactive</span>';
+                            return `<tr>
+                                <td class="px-4 align-middle">${i + 1}</td>
+                                <td class="px-4 align-middle fw-medium">${sub.email || '--'}</td>
+                                <td class="px-4 align-middle">${date}</td>
+                                <td class="px-4 align-middle">${status}</td>
+                            </tr>`;
+                        }).join('');
+                    }
+                }
+
+                // Registered users table
+                const usersTableBody = document.getElementById('dashUsersTable');
+                const usersBadge = document.getElementById('dashUsersBadge');
+                const usersData = (usersRes.success && Array.isArray(usersRes.data)) ? usersRes.data : [];
+                if (usersBadge) usersBadge.textContent = usersData.length + ' Total';
+                if (usersTableBody) {
+                    if (usersData.length === 0) {
+                        usersTableBody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No registered users yet</td></tr>';
+                    } else {
+                        usersTableBody.innerHTML = usersData.map((u, i) => {
+                            const joined = u.createdAt ? new Date(u.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '--';
+                            const name = u.displayName || u.name || '--';
+                            return `<tr>
+                                <td class="px-4 align-middle">${i + 1}</td>
+                                <td class="px-4 align-middle fw-medium">${name}</td>
+                                <td class="px-4 align-middle text-muted">${u.email || '--'}</td>
+                                <td class="px-4 align-middle">${joined}</td>
+                            </tr>`;
+                        }).join('');
+                    }
+                }
+            } catch (err) {
+                console.error('Dashboard load error:', err);
+                ['dashTotalProducts','dashTotalOrders','dashActiveOrders','dashCompletedOrders','dashRevenue','dashUsers','dashNewsletter'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = '--';
+                });
+            }
+        }
+
         // Update initialization
         document.addEventListener('DOMContentLoaded', () => {
-            // Show products tab by default
-            showTab('products');
+            // Show dashboard tab by default
+            showTab('dashboard');
             
             // Initialize tooltips
             const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.forEach(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
             
             // Load initial data
+            loadDashboard();
             loadSweets();
             loadActiveOrders();
             loadCompletedOrders();

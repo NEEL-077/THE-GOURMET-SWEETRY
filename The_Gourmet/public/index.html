@@ -47,14 +47,14 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 20% 50%, rgba(218, 165, 32, 0.03) 0%, transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(199, 63, 71, 0.03) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
 
-        body > * {
+        body>* {
             position: relative;
             z-index: 1;
         }
@@ -161,7 +161,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: 
+            background:
                 radial-gradient(circle at 20% 30%, rgba(218, 165, 32, 0.08) 0%, transparent 50%),
                 radial-gradient(circle at 80% 70%, rgba(199, 63, 71, 0.08) 0%, transparent 50%);
             z-index: 1;
@@ -222,8 +222,15 @@
         }
 
         @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
         }
 
         .grid-item:hover::before {
@@ -232,7 +239,7 @@
 
         .grid-item:hover {
             transform: translateY(-10px) scale(1.02);
-            box-shadow: 
+            box-shadow:
                 0 20px 40px rgba(218, 165, 32, 0.3),
                 0 0 30px rgba(218, 165, 32, 0.2);
             border-color: #DAA520;
@@ -347,7 +354,7 @@
 
         .product-card:hover {
             transform: translateY(-12px);
-            box-shadow: 
+            box-shadow:
                 0 20px 50px rgba(199, 63, 71, 0.2),
                 0 0 0 1px rgba(218, 165, 32, 0.3);
         }
@@ -642,8 +649,15 @@
         }
 
         @keyframes shimmer {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
         }
 
         .hero-content p {
@@ -1835,7 +1849,7 @@
             overflow: hidden;
             outline: none;
         }
-        
+
         .newsletter-content *::before,
         .newsletter-content *::after {
             display: none !important;
@@ -1952,6 +1966,7 @@
                 transform: translateY(-50px);
                 opacity: 0;
             }
+
             to {
                 transform: translateY(0);
                 opacity: 1;
@@ -2080,10 +2095,13 @@
         }
 
         @keyframes highlightPulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: scale(1);
-                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             }
+
             50% {
                 transform: scale(1.05);
                 box-shadow: 0 10px 30px rgba(184, 134, 11, 0.5);
@@ -2172,10 +2190,13 @@
         }
 
         @keyframes sparkle {
-            0%, 100% {
+
+            0%,
+            100% {
                 opacity: 0.5;
                 transform: scale(1);
             }
+
             50% {
                 opacity: 1;
                 transform: scale(1.2);
@@ -2266,7 +2287,7 @@
                 flex-direction: column;
                 width: 100%;
             }
-            
+
             .category-filter-buttons .btn {
                 width: 100%;
             }
@@ -2298,102 +2319,102 @@
                     <span class="brand-slogan">Sweetry</span>
                 </div>
             </a>
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <!-- Left side nav items -->
-            <ul class="navbar-nav navbar-nav-left align-items-center">
-                <li class="nav-item">
-                    <a class="nav-link" href="/">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/html/about.html">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/html/contact.html">Contact</a>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link" href="#" role="button">
-                        Products <i class="bi bi-chevron-down ms-1 small"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#products" data-category="all">
-                                <i class="bi bi-circle-fill me-2 small"></i>All Products</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#products" data-category="Indian Authentic Sweet">
-                                <i class="bi bi-circle-fill me-2 small"></i>Indian Authentic Sweet</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#products" data-category="Middle Eastern Sweets">
-                                <i class="bi bi-circle-fill me-2 small"></i>Middle Eastern Sweets</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#products" data-category="European Sweets">
-                                <i class="bi bi-circle-fill me-2 small"></i>European Sweets</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#products" data-category="American Sweets">
-                                <i class="bi bi-circle-fill me-2 small"></i>American Sweets</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#products" data-category="Australian / Oceania Sweets">
-                                <i class="bi bi-circle-fill me-2 small"></i>Australian / Oceania Sweets</a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Left side nav items -->
+                <ul class="navbar-nav navbar-nav-left align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/html/about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/html/contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" role="button">
+                            Products <i class="bi bi-chevron-down ms-1 small"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#products" data-category="all">
+                                    <i class="bi bi-circle-fill me-2 small"></i>All Products</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="Indian Authentic Sweet">
+                                    <i class="bi bi-circle-fill me-2 small"></i>Indian Authentic Sweet</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="Middle Eastern Sweets">
+                                    <i class="bi bi-circle-fill me-2 small"></i>Middle Eastern Sweets</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="European Sweets">
+                                    <i class="bi bi-circle-fill me-2 small"></i>European Sweets</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="American Sweets">
+                                    <i class="bi bi-circle-fill me-2 small"></i>American Sweets</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#products" data-category="Australian / Oceania Sweets">
+                                    <i class="bi bi-circle-fill me-2 small"></i>Australian / Oceania Sweets</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
 
-            <!-- Right side nav items -->
-            <ul class="navbar-nav navbar-nav-right align-items-center ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="/html/tracking.html">
-                        <i class="bi bi-geo-alt me-1"></i>Track Order
-                    </a>
-                </li>
-                <li class="nav-item dropdown" id="accountSection">
-                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-person-circle me-1"></i>
-                        <span id="userDisplayName">Guest</span>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li>
-                            <a class="dropdown-item" href="/html/favorites.html">
-                                <i class="bi bi-heart me-2"></i>
-                                My Favorites
-                                <span class="badge bg-danger ms-2" id="favoritesCountDropdown">0</span>
-                            </a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <li>
-                            <a class="dropdown-item login-another" href="#" onclick="handleSignOut(event)">
-                                <i class="bi bi-person-plus me-2"></i>
-                                Login or Create Account
-                            </a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="#" onclick="handleSignOut(event)">
-                                <i class="bi bi-box-arrow-right me-2"></i>
-                                Sign Out
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link search-icon" href="#" onclick="toggleSearch(event)">
-                        <img src="/img/search.svg" alt="Search" class="search-svg-icon">
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link cart-icon" href="/html/cart.html">
-                        <img src="/img/cart.svg" alt="Cart" class="cart-svg-icon">
-                        <span class="cart-count" id="cartCount">0</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
+                <!-- Right side nav items -->
+                <ul class="navbar-nav navbar-nav-right align-items-center ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/html/tracking.html">
+                            <i class="bi bi-geo-alt me-1"></i>Track Order
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown" id="accountSection">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <span id="userDisplayName">Guest</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="/html/favorites.html">
+                                    <i class="bi bi-heart me-2"></i>
+                                    My Favorites
+                                    <span class="badge bg-danger ms-2" id="favoritesCountDropdown">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item login-another" href="#" onclick="handleSignOut(event)">
+                                    <i class="bi bi-person-plus me-2"></i>
+                                    Login or Create Account
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#" onclick="handleSignOut(event)">
+                                    <i class="bi bi-box-arrow-right me-2"></i>
+                                    Sign Out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link search-icon" href="#" onclick="toggleSearch(event)">
+                            <img src="/img/search.svg" alt="Search" class="search-svg-icon">
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cart-icon" href="/html/cart.html">
+                            <img src="/img/cart.svg" alt="Cart" class="cart-svg-icon">
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 
@@ -2401,7 +2422,8 @@
     <div class="search-overlay" id="searchOverlay">
         <div class="search-container">
             <div class="search-box">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search for sweets..." autocomplete="off">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search for sweets..."
+                    autocomplete="off">
                 <button class="search-close-btn" onclick="toggleSearch(event)">
                     <i class="bi bi-x-lg"></i>
                 </button>
@@ -2485,14 +2507,15 @@
     <!-- Hero Section with Grid -->
     <section id="home" class="hero-section">
         <div class="hero-overlay"></div>
-        
+
         <!-- Hero Content -->
         <div class="container hero-content-wrapper">
             <div class="row justify-content-center text-center mb-5">
                 <div class="col-lg-8 hero-content">
                     <h1 class="text-white animate__animated animate__fadeInDown">Welcome to The Gourmet Sweetry</h1>
                     <p class="text-white animate__animated animate__fadeInUp animate__delay-1s">
-                        Experience the finest handcrafted sweets from around the world. Each piece is a masterpiece of flavor, tradition, and artistry.
+                        Experience the finest handcrafted sweets from around the world. Each piece is a masterpiece of
+                        flavor, tradition, and artistry.
                     </p>
                     <a href="#products" class="btn btn-lg animate__animated animate__fadeInUp animate__delay-2s">
                         Explore Our Collection
@@ -2618,31 +2641,36 @@
                 <span class="ornament-line"></span>
             </div>
         </div>
-        
+
         <!-- Horizontal Category Filter -->
         <div class="d-flex justify-content-center mb-5">
             <div class="btn-group flex-wrap category-filter-buttons" role="group">
                 <button type="button" class="btn btn-outline-danger active" onclick="filterProductsHome('all', this)">
                     All Products
                 </button>
-                <button type="button" class="btn btn-outline-danger" onclick="filterProductsHome('Indian Authentic Sweet', this)">
+                <button type="button" class="btn btn-outline-danger"
+                    onclick="filterProductsHome('Indian Authentic Sweet', this)">
                     Indian Authentic
                 </button>
-                <button type="button" class="btn btn-outline-danger" onclick="filterProductsHome('Middle Eastern Sweets', this)">
+                <button type="button" class="btn btn-outline-danger"
+                    onclick="filterProductsHome('Middle Eastern Sweets', this)">
                     Middle Eastern
                 </button>
-                <button type="button" class="btn btn-outline-danger" onclick="filterProductsHome('European Sweets', this)">
+                <button type="button" class="btn btn-outline-danger"
+                    onclick="filterProductsHome('European Sweets', this)">
                     European
                 </button>
-                <button type="button" class="btn btn-outline-danger" onclick="filterProductsHome('American Sweets', this)">
+                <button type="button" class="btn btn-outline-danger"
+                    onclick="filterProductsHome('American Sweets', this)">
                     American
                 </button>
-                <button type="button" class="btn btn-outline-danger" onclick="filterProductsHome('Australian / Oceania Sweets', this)">
+                <button type="button" class="btn btn-outline-danger"
+                    onclick="filterProductsHome('Australian / Oceania Sweets', this)">
                     Australian
                 </button>
             </div>
         </div>
-        
+
         <div id="GlacéList" class="row g-4"></div>
     </section>
 
@@ -3246,10 +3274,10 @@
             const gridItems = document.querySelectorAll('.grid-item');
             const gridSlideshows = [];
             const gridCount = 12;
-            
+
             // Track current indices for all grids to ensure no duplicates
             const gridIndices = [];
-            
+
             // Initialize each grid with a unique starting position
             for (let i = 0; i < gridCount; i++) {
                 gridIndices[i] = i % sweetImages.length;
@@ -3258,37 +3286,37 @@
             gridItems.forEach((item, gridIndex) => {
                 const img = item.querySelector('.grid-slideshow-img');
                 const titleElement = item.querySelector('.grid-title');
-                
+
                 // Update image and title for this grid
                 function updateSlide() {
                     const currentSweet = sweetImages[gridIndices[gridIndex]];
-                    
+
                     // Fade out
                     img.style.opacity = '0';
-                    
+
                     setTimeout(() => {
                         img.src = currentSweet.src;
                         titleElement.textContent = currentSweet.name;
-                        
+
                         // Fade in
                         img.style.opacity = '1';
                     }, 300);
-                    
+
                     // Move to next image, ensuring no duplicates across grids
                     gridIndices[gridIndex] = (gridIndices[gridIndex] + gridCount) % sweetImages.length;
                 }
-                
+
                 // Set initial image
                 const initialSweet = sweetImages[gridIndices[gridIndex]];
                 img.src = initialSweet.src;
                 titleElement.textContent = initialSweet.name;
-                
+
                 // Move to next position for this grid
                 gridIndices[gridIndex] = (gridIndices[gridIndex] + gridCount) % sweetImages.length;
-                
+
                 // Start slideshow - all grids change at the same time but show different images
                 const slideshowInterval = setInterval(updateSlide, 4000);
-                
+
                 gridSlideshows.push(slideshowInterval);
             });
 
@@ -3305,7 +3333,7 @@
                 btn.classList.remove('active');
             });
             event.target.classList.add('active');
-            
+
             // Filter products using the main.js loadProducts function
             if (window.loadProducts) {
                 window.loadProducts(category);
@@ -3345,7 +3373,7 @@
             // Handle newsletter form submission
             newsletterForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                
+
                 const emailInput = newsletterForm.querySelector('.newsletter-input');
                 const submitButton = newsletterForm.querySelector('.newsletter-submit');
                 const email = emailInput.value.trim();
@@ -3373,7 +3401,7 @@
                     if (data.success) {
                         showToast(data.message || 'Successfully subscribed! Check your email for a welcome gift.', 'success');
                         emailInput.value = '';
-                        
+
                         // Only close and mark as shown when successfully subscribed
                         newsletterPopup.classList.remove('active');
                         localStorage.setItem('newsletterShown', 'true');
@@ -3399,7 +3427,7 @@
             event.preventDefault();
             const searchOverlay = document.getElementById('searchOverlay');
             const searchInput = document.getElementById('searchInput');
-            
+
             if (searchOverlay.classList.contains('active')) {
                 searchOverlay.classList.remove('active');
                 searchInput.value = '';
@@ -3413,7 +3441,7 @@
 
         async function loadAllSweets() {
             if (allSweets.length > 0) return; // Already loaded
-            
+
             try {
                 const response = await fetch('/api/sweets');
                 const data = await response.json();
@@ -3432,7 +3460,7 @@
             }
 
             const searchTerm = query.toLowerCase();
-            const results = allSweets.filter(sweet => 
+            const results = allSweets.filter(sweet =>
                 sweet.name.toLowerCase().includes(searchTerm) ||
                 sweet.category.toLowerCase().includes(searchTerm) ||
                 sweet.description.toLowerCase().includes(searchTerm)
@@ -3443,7 +3471,7 @@
 
         function displaySearchResults(results) {
             const resultsContainer = document.getElementById('searchResults');
-            
+
             if (results.length === 0) {
                 resultsContainer.innerHTML = `
                     <div class="search-no-results">
@@ -3469,12 +3497,12 @@
         function selectSearchResult(sweetId, event) {
             event.preventDefault();
             toggleSearch(event);
-            
+
             // Scroll to products section
             const productsSection = document.getElementById('products');
             if (productsSection) {
                 productsSection.scrollIntoView({ behavior: 'smooth' });
-                
+
                 // Highlight the selected product after a short delay
                 setTimeout(() => {
                     const productCard = document.querySelector(`[data-sweet-id="${sweetId}"]`);
@@ -3489,7 +3517,7 @@
         }
 
         // Add event listener for search input
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('searchInput');
             if (searchInput) {
                 searchInput.addEventListener('input', (e) => {
@@ -3515,7 +3543,7 @@
             }
         });
     </script>
-    
+
     <!-- Global Auth Navbar Script -->
     <script type="module" src="/js/auth-navbar.js"></script>
     <!-- Shared Footer -->
