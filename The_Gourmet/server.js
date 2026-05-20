@@ -451,7 +451,12 @@ app.post('/api/orders', async (req, res) => {
 app.get('/api/orders', async (req, res) => {
     try {
         const status = req.query.status;
+        const userId = req.query.userId;
         let query = {};
+        
+        if (userId) {
+            query.userId = userId;
+        }
         
         if (status === 'active') {
             // Exclude delivered orders from active orders
@@ -1242,15 +1247,24 @@ app.get('/api/users/:uid', async (req, res) => {
 // Update user profile
 app.put('/api/users/:uid', async (req, res) => {
     try {
-        const { displayName, phoneNumber, photoURL } = req.body;
+        const { displayName, phoneNumber, photoURL, preferences } = req.body;
+
+        const updateData = {
+            displayName,
+            phoneNumber,
+            photoURL
+        };
+
+        if (preferences && typeof preferences === 'object') {
+            updateData.preferences = {
+                newsletter: preferences.newsletter ?? true,
+                notifications: preferences.notifications ?? true
+            };
+        }
 
         const user = await User.findOneAndUpdate(
             { uid: req.params.uid },
-            {
-                displayName,
-                phoneNumber,
-                photoURL
-            },
+            updateData,
             { new: true }
         );
 

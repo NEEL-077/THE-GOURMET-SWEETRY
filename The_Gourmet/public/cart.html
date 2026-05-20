@@ -493,6 +493,15 @@
                             <hr class="dropdown-divider">
                         </li>
                         <li>
+                            <a class="dropdown-item" href="/profile.html">
+                                <i class="bi bi-person-circle me-2"></i>
+                                My Profile
+                            </a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
                             <a class="dropdown-item login-another" href="#" onclick="handleSignOut(event)">
                                 <i class="bi bi-person-plus me-2"></i>
                                 Login or Create Account
@@ -850,9 +859,12 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function nextStep() {
+        async function nextStep() {
             if (validateCurrentStep()) {
                 saveStepData();
+                if (currentStep === 3) {
+                    await saveAddressIfNeeded();
+                }
                 if (currentStep < totalSteps) {
                     showStep(currentStep + 1);
                 }
@@ -862,6 +874,62 @@
         function previousStep() {
             if (currentStep > 1) {
                 showStep(currentStep - 1);
+            }
+        }
+
+        async function saveAddressIfNeeded() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const saveAddressCheckbox = document.getElementById('saveAddress');
+            if (!user || !saveAddressCheckbox || !saveAddressCheckbox.checked) {
+                return;
+            }
+
+            const newAddress = {
+                type: document.querySelector('input[name="addressType"]:checked')?.value || 'home',
+                street: document.getElementById('userAddress').value.trim(),
+                city: document.getElementById('userCity').value.trim(),
+                state: document.getElementById('userState').value.trim(),
+                zipCode: document.getElementById('userPincode').value.trim(),
+                country: document.getElementById('userCountry').value.trim() || 'India',
+                isDefault: true
+            };
+
+            try {
+                const response = await fetch(`/api/users/${encodeURIComponent(user.uid)}/addresses`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newAddress)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    localStorage.setItem('user', JSON.stringify(result.data));
+                }
+            } catch (error) {
+                console.error('Failed to save address for user:', error);
+            }
+        }
+
+        function fillShippingAddress(address) {
+            if (!address) return;
+            const addressField = document.getElementById('userAddress');
+            const address2Field = document.getElementById('userAddress2');
+            const cityField = document.getElementById('userCity');
+            const stateField = document.getElementById('userState');
+            const pincodeField = document.getElementById('userPincode');
+            const countryField = document.getElementById('userCountry');
+
+            if (addressField) addressField.value = address.street || '';
+            if (address2Field) address2Field.value = address.address2 || '';
+            if (cityField) cityField.value = address.city || '';
+            if (stateField) stateField.value = address.state || '';
+            if (pincodeField) pincodeField.value = address.zipCode || '';
+            if (countryField) countryField.value = address.country || 'India';
+
+            const selectedType = address.type || 'home';
+            const addressTypeInput = document.querySelector(`input[name="addressType"][value="${selectedType}"]`);
+            if (addressTypeInput) {
+                addressTypeInput.checked = true;
             }
         }
 
@@ -1034,6 +1102,12 @@
                 if (userNameField && user.displayName) userNameField.value = user.displayName;
                 if (userEmailField && user.email) userEmailField.value = user.email;
                 if (userPhoneField && user.phoneNumber) userPhoneField.value = user.phoneNumber;
+
+                // Auto-fill shipping address from saved default address
+                const defaultAddress = user.addresses?.find(addr => addr.isDefault) || user.addresses?.[0];
+                if (defaultAddress) {
+                    fillShippingAddress(defaultAddress);
+                }
             }
         });
 
