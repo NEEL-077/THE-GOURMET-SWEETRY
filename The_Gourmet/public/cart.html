@@ -1316,9 +1316,10 @@
                         paymentMethod: 'COD'
                     }, orderData.customerDetails);
                     
-                    // Clear cart
+                    // Clear cart and checkout data
                     cart = [];
                     localStorage.setItem('cart', JSON.stringify(cart));
+                    localStorage.removeItem('checkoutData');
                     
                     // Show success popup
                     showSuccessPopup(orderData.orderId);

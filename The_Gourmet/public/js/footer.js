@@ -4,6 +4,8 @@
  */
 (function () {
     const year = new Date().getFullYear();
+    const isUserLoggedIn = localStorage.getItem('user') !== null;
+    const accountHref = isUserLoggedIn ? '/profile.html' : '/auth.html';
 
     const footerHTML = `
     <footer class="tgs-footer" id="tgs-footer">
@@ -49,7 +51,7 @@
                         <li><a href="/contact.html">Refund Policy</a></li>
                         <li><a href="/contact.html">Privacy Policy</a></li>
                         <li><a href="/contact.html">Terms of Service</a></li>
-                        <li><a href="/auth.html">My Account</a></li>
+                        <li><a href="${accountHref}" id="footerMyAccount">My Account</a></li>
                     </ul>
                 </div>
 
@@ -59,8 +61,8 @@
         <!-- Bottom bar -->
         <div class="tgs-footer-bottom">
             <p>
-                &copy; <a href="/">The Gourmet Sweetry</a>. All rights reserved ${year}.
-                &nbsp;|&nbsp; 205-C Shivalik Western, Surat, Gujarat 395010
+                &copy; <a href="/">The Gourmet Sweetry</a>. All rights reserved ${2025}. 
+                &nbsp;|&nbsp; 49,Adarsh Society near causeway road singanpore katargam Surat Gujarat
                 &nbsp;|&nbsp; <a href="tel:+911234567890">+91 1234567890</a>
             </p>
         </div>
